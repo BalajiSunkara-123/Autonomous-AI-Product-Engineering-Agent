@@ -48,10 +48,11 @@ app.use(errorHandler);
 // // export default app;
 if (!process.env.VERCEL) {
   const port = Number(process.env.PORT || 4000);
-  app.listen(port, "127.0.0.1", () => {
-    console.log("Backend API listening on http://127.0.0.1:" + port);
+  app.listen(port, "0.0.0.0", () => {
+    console.log("Backend API listening on http://0.0.0.0:" + port);
   });
 }
+
 
 export default app;
 
