@@ -3,10 +3,15 @@ import dotenv from "dotenv";
 import express, { type ErrorRequestHandler } from "express";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import caseRoutes from "./routes/cases";
-import authRoutes from "./routes/auth";
-import { getToolCatalog } from "./routes/tools";
-import { getDatabaseStatus } from "./routes/db-status";
+// import caseRoutes from "./routes/cases";
+// import authRoutes from "./routes/auth";
+// import { getToolCatalog } from "./routes/tools";
+// import { getDatabaseStatus } from "./routes/db-status";
+import caseRoutes from "./routes/cases.js";
+import authRoutes from "./routes/auth.js";
+import { getToolCatalog } from "./routes/tools.js";
+import { getDatabaseStatus } from "./routes/db-status.js";
+
 
 const moduleDirectory = path.dirname(fileURLToPath(import.meta.url));
 dotenv.config({ path: path.resolve(moduleDirectory, "../.env.local") });
@@ -29,7 +34,16 @@ const errorHandler: ErrorRequestHandler = (error, _request, response, _next) => 
 };
 app.use(errorHandler);
 
-const port = Number(process.env.PORT || 4000);
-app.listen(port, "127.0.0.1", () => {
-  console.log("Backend API listening on http://127.0.0.1:" + port);
-});
+// const port = Number(process.env.PORT || 4000);
+// app.listen(port, "127.0.0.1", () => {
+//   console.log("Backend API listening on http://127.0.0.1:" + port);
+// });
+if (!process.env.VERCEL) {
+  const port = Number(process.env.PORT || 4000);
+  app.listen(port, "127.0.0.1", () => {
+    console.log("Backend API listening on http://127.0.0.1:" + port);
+  });
+}
+
+export default app;
+
