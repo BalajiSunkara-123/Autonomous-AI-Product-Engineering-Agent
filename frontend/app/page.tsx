@@ -26,7 +26,7 @@ const scenarios = [
   { label: "Fix fails its tests", text: "The proposed bug fix was made, but the test cases fail." },
 ];
 
-const API_BASE_URL = (process.env.NEXT_PUBLIC_API_BASE_URL || "https://autonomous-ai-product-engineering-a-chi.vercel.app/").replace(/\/+$/, "");
+const API_BASE_URL = (process.env.NEXT_PUBLIC_API_BASE_URL || "https://autonomous-ai-product-engineering-agent-8n0i.onrender.com").replace(/\/+$/, "");
 
 const initialMessage: Message = {
   role: "assistant",
